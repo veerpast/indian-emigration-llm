@@ -30,6 +30,12 @@ The attached `Upload/indian_emigration_qa_preprocessed.csv` contains all 3,030 t
 
 The report also gives Yi the highest ROUGE-Lsum F1 (0.2786). These scores compare predictions with reference answers. They do **not** establish current regulatory correctness, generalization to unseen situations, or an improvement over untuned base models. In particular, the report notes that Mistral frequently echoes prompt text, which can increase n-gram overlap.
 
+## Main conclusion and model choice
+
+The thesis recommends **Mistral 7B for a low-latency interactive prototype**: it has the highest corpus BLEU (12.06), ROUGE-1 F1 (0.3320), and measured HPC throughput (3.186 answers/s). This is a practical trade-off, not a universal best-model claim. Its 42.94% prompt-prefix echo rate requires cleanup and may inflate lexical overlap. **Gemma 3 12B leads semantic similarity** (raw BERTScore F1 0.8716) with no role-marker leakage in the reported audit, but ran at 0.311 answers/s. **Yi 1.5 34B leads structural overlap** (ROUGE-Lsum F1 0.2786), while its size and 26.44% token-cap truncation make it less convenient for resource-limited deployment. Similarity scores do not establish factual legal correctness.
+
+The project was inspired by Barandoni et al., [“Automating customer needs analysis: A comparative study of large language models in the travel industry”](https://doi.org/10.1016/j.compind.2026.104448), *Computers in Industry* 176 (2026), 104448. That paper compares models on travel-text customer-needs analysis using BLEU, ROUGE, and BERTScore, including proprietary systems. Our experiment addresses Reddit-derived Indian emigration Q&A, evaluates six fine-tuned open-weight models, and uses college HPC for training. OpenCode supported development; it was not an evaluated model.
+
 ## Theme-level findings
 
 | Theme label | Test examples | Finding reported in Table 4.4 |

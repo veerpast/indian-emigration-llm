@@ -12,6 +12,12 @@ Colab and Gradio demonstration.
 This is a final-year B.Tech CSE (AI & ML) research project at Adamas University,
 coordinated by **Dr. Tamal Ghosh**.
 
+**Main result:** Mistral 7B was the most practical choice for an interactive
+prototype in the thesis test, leading BLEU, ROUGE-1 F1, and measured HPC
+throughput. Gemma 3 12B led semantic similarity; Yi 1.5 34B led structural
+overlap. See the [results record](docs/THESIS_RESULTS.md) for scores, output
+limitations, and the distinction between similarity and factual correctness.
+
 > **Research status:** the November 2026 thesis compares six fine-tuned models
 > on the same 3,030 held-out examples each. Local summary and prediction files
 > now exist for all six and support the reported aggregate scores and shared

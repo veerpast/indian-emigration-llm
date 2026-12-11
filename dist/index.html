@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261211g">
+  <link rel="stylesheet" href="assets/styles.css?v=20261211h">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -99,12 +99,26 @@
       <p class="source-note">The six local result folders contain 3,030 matching test examples each; their aggregate scores agree with the thesis. These numbers describe the research checkpoints, not GGUF inference. Raw predictions and scoring code are not in the public repository. <a href="https://github.com/veerpast/indian-emigration-llm/blob/main/docs/THESIS_RESULTS.md" target="_blank" rel="noreferrer">Read the results record</a>.</p>
     </section>
 
+    <section class="section decision" id="conclusion" data-slide>
+      <div class="section-heading">
+        <p class="kicker">Final research output</p>
+        <h2>Which model performed best?</h2>
+        <p><strong>Mistral 7B is our practical choice for an interactive Q&amp;A prototype.</strong> It led the six-model test in BLEU, ROUGE-1 F1, and inference speed. The answer changes when semantic similarity or answer structure is the priority.</p>
+      </div>
+      <div class="decision-grid">
+        <article><span>Practical interactive choice</span><h3>Mistral 7B</h3><p><strong>BLEU 12.06 · ROUGE-1 0.3320 · 3.186 answers/s</strong></p><p>Best overlap and speed in the measured HPC setting. Its 42.94% prompt-prefix echo rate means responses need prefix cleanup.</p></article>
+        <article><span>Best semantic alignment</span><h3>Gemma 3 12B</h3><p><strong>Raw BERTScore F1 0.8716</strong></p><p>Highest meaning similarity to reference answers, with no role-marker leakage in the report's audit. It was much slower at 0.311 answers/s.</p></article>
+        <article><span>Best structural overlap</span><h3>Yi 1.5 34B</h3><p><strong>ROUGE-Lsum F1 0.2786</strong></p><p>Strongest measured structural overlap, but its 34.4B size and 26.44% token-cap truncation limit practical deployment.</p></article>
+      </div>
+      <p class="source-note">Inference: a 7B–12B model can be more useful than the largest checkpoint under limited compute. This is a benchmark conclusion about reference similarity, formatting, and speed—not verified factual or legal accuracy.</p>
+    </section>
+
 
     <section class="section pipeline" id="pipeline" data-slide>
       <div class="section-heading">
         <p class="kicker">What we built</p>
         <h2>From Reddit posts to a fair comparison.</h2>
-        <p>Our semester work covered data preparation, HPC fine-tuning, controlled testing, metric analysis, and response inspection.</p>
+        <p>Our semester work covered Reddit data preparation, LoRA fine-tuning on college HPC, controlled testing, metric analysis, and response inspection. We used OpenCode during development and evaluated only open-weight models.</p>
       </div>
       <ol class="pipeline-list">
         <li>
@@ -201,6 +215,7 @@
         <article><span>Finding 2</span><h3>Size was not the whole story.</h3><p>Phi, Granite, and Qwen each produced a distinct score profile. More parameters alone did not determine the comparison.</p></article>
         <article><span>Finding 3</span><h3>Inspect answers as well as scores.</h3><p>The six-model audit found prompt echoes, role markers, empty thinking tags, and token-limit truncation at different rates.</p></article>
       </div>
+      <p class="source-note">Research inspiration: <a href="https://doi.org/10.1016/j.compind.2026.104448" target="_blank" rel="noreferrer">Barandoni et al., “Automating customer needs analysis” (2026)</a> compared LLMs using BLEU, ROUGE, and BERTScore for travel text. We adapted the comparative idea to Reddit-derived Indian emigration Q&amp;A, fine-tuned six open-weight models on college HPC, and studied answer formatting and compute trade-offs.</p>
       <p class="source-note">Next research steps: release a privacy-reviewed evaluation set, add untuned base-model comparisons, and ask domain experts to assess factual accuracy against dated official guidance. Generated answers are for research and interview practice, not legal advice.</p>
     </section>
 
@@ -248,7 +263,7 @@
 
   <div class="presentation-controls" id="presentationControls" hidden>
     <button type="button" id="previousSlide" aria-label="Previous section">Previous</button>
-    <span id="slideCounter" aria-live="polite">1 / 9</span>
+    <span id="slideCounter" aria-live="polite">1 / 10</span>
     <button type="button" id="nextSlide" aria-label="Next section">Next</button>
     <button type="button" id="exitPresentation">Exit</button>
   </div>

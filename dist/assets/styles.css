@@ -228,6 +228,14 @@ h1 {
 .demo-invite small { display: block; margin-top: 1rem; color: var(--muted); font-size: .9rem; }
 
 .evaluation { background: var(--white); }
+.decision { background: #eaf1f8; }
+.decision .section-heading > p:last-child strong { color: var(--navy); }
+.decision-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.decision-grid article { padding: 1.7rem; background: var(--white); border-top: 4px solid var(--blue); }
+.decision-grid span { color: var(--blue); font-weight: 700; }
+.decision-grid h3 { margin: 1.1rem 0; color: var(--navy); font-size: clamp(1.7rem, 2.5vw, 2.7rem); }
+.decision-grid p { margin: .7rem 0 0; color: var(--muted); }
+.decision-grid p strong { color: var(--navy); }
 .result-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2.25rem; }
 .result-highlights article { padding: 1.7rem; background: #eaf1f8; border-top: 4px solid var(--blue); }
 .result-highlights strong { display: block; margin: 1.35rem 0 .55rem; color: var(--navy); font: 800 clamp(2.6rem, 4.8vw, 5rem)/1 var(--font-display); letter-spacing: -.06em; }
@@ -266,6 +274,9 @@ body.presenting .section-heading > p:last-child { font-size: 1rem; }
 body.presenting .pipeline-list li { grid-template-columns: 6rem 1fr 9rem; gap: 1rem; padding-block: .55rem; }
 body.presenting .pipeline-list h3 { font-size: 1.3rem; }
 body.presenting .pipeline-list p { font-size: .98rem; }
+body.presenting .decision-grid article { padding: 1rem; }
+body.presenting .decision-grid h3 { margin: .55rem 0; font-size: 1.65rem; }
+body.presenting .decision-grid p { font-size: .95rem; }
 body.presenting .six-model-grid article { min-height: 0; padding: 1rem; }
 body.presenting .six-model-grid h3 { margin: .6rem 0 .4rem; font-size: clamp(1.3rem, 2vw, 1.85rem); }
 body.presenting .six-model-grid p { font-size: .93rem; line-height: 1.35; }
@@ -309,6 +320,7 @@ body.presenting .source-note { margin-top: .8rem; font-size: .9rem; }
   .outcome-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .result-highlights, .takeaway-grid { grid-template-columns: 1fr; }
   .six-model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .decision-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
