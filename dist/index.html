@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261211h">
+  <link rel="stylesheet" href="assets/styles.css?v=20261211i">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,15 +102,18 @@
     <section class="section decision" id="conclusion" data-slide>
       <div class="section-heading">
         <p class="kicker">Final research output</p>
-        <h2>Which model performed best?</h2>
-        <p><strong>Mistral 7B is our practical choice for an interactive Q&amp;A prototype.</strong> It led the six-model test in BLEU, ROUGE-1 F1, and inference speed. The answer changes when semantic similarity or answer structure is the priority.</p>
+        <h2>Which model for which job?</h2>
+        <p><strong>Mistral 7B is the measured choice for an interactive Q&amp;A bot.</strong> All six models contributed a different result or lesson. A model's built-in capability is distinct from what this benchmark tested.</p>
       </div>
       <div class="decision-grid">
-        <article><span>Practical interactive choice</span><h3>Mistral 7B</h3><p><strong>BLEU 12.06 · ROUGE-1 0.3320 · 3.186 answers/s</strong></p><p>Best overlap and speed in the measured HPC setting. Its 42.94% prompt-prefix echo rate means responses need prefix cleanup.</p></article>
-        <article><span>Best semantic alignment</span><h3>Gemma 3 12B</h3><p><strong>Raw BERTScore F1 0.8716</strong></p><p>Highest meaning similarity to reference answers, with no role-marker leakage in the report's audit. It was much slower at 0.311 answers/s.</p></article>
-        <article><span>Best structural overlap</span><h3>Yi 1.5 34B</h3><p><strong>ROUGE-Lsum F1 0.2786</strong></p><p>Strongest measured structural overlap, but its 34.4B size and 26.44% token-cap truncation limit practical deployment.</p></article>
+        <article><span>Interactive bot · measured choice</span><h3>Mistral 7B</h3><p><strong>BLEU 12.06 · 3.186 answers/s</strong></p><p>Fastest and highest lexical overlap. Its 42.94% prompt echo needs cleanup before showing answers.</p></article>
+        <article><span>Meaning similarity · measured leader</span><h3>Gemma 3 12B</h3><p><strong>BERTScore F1 0.8716</strong></p><p>Highest semantic similarity and clean role boundaries; slower at 0.311 answers/s.</p></article>
+        <article><span>Structure · measured leader</span><h3>Yi 1.5 34B</h3><p><strong>ROUGE-Lsum F1 0.2786</strong></p><p>Best structural overlap and legal-theme BERTScore (0.9030); large and often cut off at 512 tokens.</p></article>
+        <article><span>Reasoning mode · future experiment</span><h3>Qwen3 14B</h3><p><strong>BLEU 9.61 · 1.296 answers/s</strong></p><p>Qwen3 supports thinking mode, but our recorded run disabled it. We cannot claim a reasoning win from this test.</p></article>
+        <article><span>Efficient alternative · measured</span><h3>Granite 8B</h3><p><strong>BLEU 9.65 · 1.975 answers/s</strong></p><p>Second-fastest test throughput; role markers leaked in 94.42% of raw responses.</p></article>
+        <article><span>Compact baseline · measured</span><h3>Phi-2</h3><p><strong>2.7B parameters · BLEU 5.15</strong></p><p>Smallest model exposed the limits of size alone: low overlap and frequent truncation or repetition.</p></article>
       </div>
-      <p class="source-note">Inference: a 7B–12B model can be more useful than the largest checkpoint under limited compute. This is a benchmark conclusion about reference similarity, formatting, and speed—not verified factual or legal accuracy.</p>
+      <p class="source-note">Qwen's <a href="https://huggingface.co/Qwen/Qwen3-14B" target="_blank" rel="noreferrer">official model card</a> documents thinking and non-thinking modes; our <a href="https://github.com/veerpast/indian-emigration-llm/blob/main/models_for_drive/qwen3_14b/run_config.json" target="_blank" rel="noreferrer">training record</a> says <code>enable_thinking=False</code>. The next experiment should compare those modes with cleaned output. None of these reference-similarity scores verifies factual or legal accuracy.</p>
     </section>
 
 
@@ -199,7 +202,7 @@
         <article><span>02 · 7.2B parameters</span><h3>Mistral 7B</h3><p>Highest BLEU (12.06) and test-environment throughput (3.186 answers/s); prompt echo appeared in the output audit.</p></article>
         <article><span>03 · 8.0B parameters</span><h3>Granite 8B</h3><p>BLEU was 9.65. Its response audit found role-marker leakage that needs cleanup before display.</p></article>
         <article><span>04 · 12.2B parameters</span><h3>Gemma 3 12B</h3><p>Highest raw BERTScore F1 (0.8716), showing strong reference-answer meaning similarity.</p></article>
-        <article><span>05 · 14.8B parameters</span><h3>Qwen3 14B</h3><p>BLEU was 9.61. Empty thinking tags and role markers affected presentation quality.</p></article>
+        <article><span>05 · 14.8B parameters</span><h3>Qwen3 14B</h3><p>Supports thinking mode, but this run disabled it. BLEU was 9.61; empty thinking tags and role markers affected presentation quality.</p></article>
         <article><span>06 · 34.4B parameters</span><h3>Yi 1.5 34B</h3><p>Highest ROUGE-Lsum F1 (0.2786); 26.44% of responses reached the token cap.</p></article>
       </div>
     </section>

@@ -274,9 +274,9 @@ body.presenting .section-heading > p:last-child { font-size: 1rem; }
 body.presenting .pipeline-list li { grid-template-columns: 6rem 1fr 9rem; gap: 1rem; padding-block: .55rem; }
 body.presenting .pipeline-list h3 { font-size: 1.3rem; }
 body.presenting .pipeline-list p { font-size: .98rem; }
-body.presenting .decision-grid article { padding: 1rem; }
-body.presenting .decision-grid h3 { margin: .55rem 0; font-size: 1.65rem; }
-body.presenting .decision-grid p { font-size: .95rem; }
+body.presenting .decision-grid article { padding: .8rem; }
+body.presenting .decision-grid h3 { margin: .4rem 0; font-size: 1.45rem; }
+body.presenting .decision-grid p { margin-top: .4rem; font-size: .86rem; line-height: 1.32; }
 body.presenting .six-model-grid article { min-height: 0; padding: 1rem; }
 body.presenting .six-model-grid h3 { margin: .6rem 0 .4rem; font-size: clamp(1.3rem, 2vw, 1.85rem); }
 body.presenting .six-model-grid p { font-size: .93rem; line-height: 1.35; }

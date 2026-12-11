@@ -36,6 +36,19 @@ The thesis recommends **Mistral 7B for a low-latency interactive prototype**: it
 
 The project was inspired by Barandoni et al., [“Automating customer needs analysis: A comparative study of large language models in the travel industry”](https://doi.org/10.1016/j.compind.2026.104448), *Computers in Industry* 176 (2026), 104448. That paper compares models on travel-text customer-needs analysis using BLEU, ROUGE, and BERTScore, including proprietary systems. Our experiment addresses Reddit-derived Indian emigration Q&A, evaluates six fine-tuned open-weight models, and uses college HPC for training. OpenCode supported development; it was not an evaluated model.
 
+### What each model contributes
+
+| Model | Evidence-based role or lesson |
+| --- | --- |
+| Mistral 7B | Practical interactive-bot choice: highest BLEU, ROUGE-1 F1, and throughput; prompt echoes require cleanup. |
+| Gemma 3 12B | Highest semantic similarity to references; slower inference. |
+| Yi 1.5 34B | Highest ROUGE-Lsum F1 and legal-theme BERTScore; size and truncation limit deployment. |
+| Qwen3 14B | Reasoning-capable architecture worth a separate thinking-mode test; this benchmark did not establish a reasoning advantage. |
+| Granite 8B | Second-fastest measured throughput; heavy role-marker leakage requires post-processing. |
+| Phi-2 | Compact size baseline showing weaker lexical overlap and repetition/truncation limits. |
+
+The [official Qwen3-14B model card](https://huggingface.co/Qwen/Qwen3-14B) documents thinking and non-thinking modes. The checked-in [Qwen run configuration](../models_for_drive/qwen3_14b/run_config.json) records `enable_thinking=False`, and the Colab demo also disables it. Qwen's thinking capability is therefore a future experiment, not a measured result of this thesis.
+
 ## Theme-level findings
 
 | Theme label | Test examples | Finding reported in Table 4.4 |
