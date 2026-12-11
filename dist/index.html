@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A research pipeline for fine-tuning and quantizing open-source language models for Indian emigration question answering.">
+  <meta name="description" content="A six-model research comparison for Indian immigration question answering, with a three-model GGUF demonstration.">
   <meta name="theme-color" content="#0b1f33">
   <title>Indian Emigration LLM Research</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -23,7 +23,8 @@
       <a href="#pipeline">Pipeline</a>
       <a href="#models">Models</a>
       <a href="#corpus">Corpus</a>
-      <a href="#evaluation">Evaluation</a>
+      <a href="#evaluation">Results</a>
+      <a href="#limitations">Limitations</a>
     </nav>
     <button class="present-button" id="presentButton" type="button">Present</button>
   </header>
@@ -31,14 +32,14 @@
   <main id="main">
     <section class="hero" id="top" data-slide>
       <div class="hero-copy">
-        <p class="kicker">Adamas University · Final-year research</p>
-        <h1>Three open models. One Indian emigration corpus.</h1>
-        <p class="hero-lede">A research workflow documenting 30,324 Reddit-derived Q&amp;A pairs, LoRA adapter training on college HPC, existing quantized GGUF artifacts, and live inference in Colab.</p>
+        <p class="kicker">Adamas University · B.Tech CSE (AI &amp; ML) · November 2026</p>
+        <h1>Six models studied. Three ready to demonstrate.</h1>
+        <p class="hero-lede">A comparative study of LoRA-adapted language models on 30,324 cleaned Reddit-derived question–answer pairs. The thesis reports six-model evaluation on 3,030 held-out examples; three quantized GGUF models are available for live Colab inference.</p>
         <div class="hero-actions">
           <a class="button primary" href="https://colab.research.google.com/github/veerpast/indian-emigration-llm/blob/main/notebooks/Final_LLM_Pipeline.ipynb" target="_blank" rel="noreferrer">Run in Colab</a>
           <a class="button secondary" href="https://github.com/veerpast/indian-emigration-llm" target="_blank" rel="noreferrer">Read the repository</a>
         </div>
-        <p class="authors">Indian Emigration Q&amp;A Research Project<br><span>Project coordinator: Dr. Tamal Ghosh</span></p>
+        <p class="authors">Piyush Pratap Singh &amp; Veerpratap Singh Tomar<br><span>Project guide: Dr. Tamal Ghosh</span></p>
       </div>
 
       <div class="route-panel" aria-label="Research pipeline overview">
@@ -57,7 +58,7 @@
           </g>
           <g class="route-stop" transform="translate(540 354)">
             <circle r="19"/><circle class="inner" r="7"/>
-            <text x="-190" y="-6">3 adapters</text><text class="route-note" x="-190" y="17">parameter-efficient</text>
+            <text x="-190" y="-6">3 demo adapters</text><text class="route-note" x="-190" y="17">parameter-efficient</text>
           </g>
           <g class="route-stop" transform="translate(288 510)">
             <circle r="19"/><circle class="inner" r="7"/>
@@ -69,32 +70,32 @@
     </section>
 
     <section class="proof-strip" aria-label="Verified project facts">
-      <div><strong>30,324</strong><span>Q&amp;A pairs</span></div>
-      <div><strong>3 / 6</strong><span>models verified</span></div>
-      <div><strong>Q4_K_M</strong><span>GGUF quantization</span></div>
-      <div><strong>25 Nov 2026</strong><span>artifact audit</span></div>
+      <div><strong>30,324</strong><span>cleaned Q&amp;A pairs</span></div>
+      <div><strong>6</strong><span>models in thesis comparison</span></div>
+      <div><strong>3,030</strong><span>reported test examples</span></div>
+      <div><strong>3</strong><span>live-demo GGUF artifacts</span></div>
     </section>
 
     <section class="section pipeline" id="pipeline" data-slide>
       <div class="section-heading">
         <p class="kicker">The engineering route</p>
-        <h2>Each constraint shaped the system.</h2>
-        <p>HPC handled adaptation; existing artifacts were merged and quantized in Colab. The current notebook is inference-only, so the local machine needs only a browser.</p>
+        <h2>From Reddit posts to a controlled comparison.</h2>
+        <p>Data cleaning and LoRA training took place before evaluation on college HPC. Three exported models were merged and quantized for a separate Colab demo. The public notebook runs inference only.</p>
       </div>
       <ol class="pipeline-list">
         <li>
           <span class="stage">Source</span>
-          <div><h3>Document, clean, and audit</h3><p>Record permissions and provenance, preprocess Reddit-derived data, scan identifiers, deduplicate, and freeze leakage-controlled splits.</p></div>
-          <span class="stage-output">CSV + manifest</span>
+          <div><h3>Collect, clean, and categorize</h3><p>Scrape Reddit discussions, normalize text, remove artifacts, retain anonymized placeholders, and assign seven thematic labels. The thesis describes a group-aware, stratified split; its split manifest is not in the public repository.</p></div>
+          <span class="stage-output">Cleaned CSV</span>
         </li>
         <li>
           <span class="stage">Train</span>
-          <div><h3>Adapt on college HPC</h3><p>Apply LoRA to attention and MLP projections instead of updating every base-model parameter.</p></div>
+          <div><h3>Adapt six backbones on college HPC</h3><p>Freeze base weights, train low-rank adapters, and select checkpoints on validation data as described in the thesis. The public repository currently contains configuration evidence for three adapter bundles.</p></div>
           <span class="stage-output">PEFT adapters</span>
         </li>
         <li>
           <span class="stage">Merge</span>
-          <div><h3>Stream one shard at a time</h3><p>Fuse <em>W + (α/r)BA</em>, save the shard, release memory, and continue.</p></div>
+          <div><h3>Merge three available adapters</h3><p>For the demo artifacts, fuse <em>W + (α/r)BA</em> one base-model shard at a time, write each shard, then release memory.</p></div>
           <span class="stage-output">Merged HF weights</span>
         </li>
         <li>
@@ -104,16 +105,17 @@
         </li>
         <li>
           <span class="stage">Serve</span>
-          <div><h3>Stream every token</h3><p>Keep one model resident in llama-server and send OpenAI-compatible SSE to Gradio.</p></div>
-          <span class="stage-output">Live evaluation</span>
+          <div><h3>Evaluate and demonstrate</h3><p>The thesis reports greedy decoding of six checkpoints on 3,030 test prompts. The separate Gradio demo keeps one GGUF model resident at a time and streams its answer from llama.cpp.</p></div>
+          <span class="stage-output">Test report + demo</span>
         </li>
       </ol>
     </section>
 
     <section class="section models" id="models" data-slide>
       <div class="section-heading compact">
-        <p class="kicker">Verified artifacts</p>
+        <p class="kicker">Live demonstration artifacts</p>
         <h2>Three model families, one deployment format.</h2>
+        <p>These are the three downloadable GGUF files in the current Drive and Colab workflow. The thesis comparison additionally includes Phi-2, Gemma 3 12B, and Yi 1.5 34B.</p>
       </div>
       <div class="model-workbench">
         <div class="model-tabs" role="tablist" aria-label="Model selection">
@@ -145,7 +147,7 @@
       <div class="section-heading">
         <p class="kicker">Corpus composition</p>
         <h2>All rows came from Reddit. The labels describe themes.</h2>
-        <p>The 30,324 scraped rows were cleaned and pre-processed into seven categories. The CSV column is named <code>source</code>, but its values are derived category labels—not separate acquisition origins.</p>
+        <p>The 30,324 Reddit-scraped rows were cleaned and preprocessed into seven categories. The CSV column is named <code>source</code>, but its values are thematic labels, not separate acquisition origins. Some provenance wording in the thesis conflicts with the confirmed Reddit-only collection history.</p>
       </div>
       <div class="corpus-layout">
         <div class="source-bars" aria-label="Dataset category distribution">
@@ -154,7 +156,8 @@
           <div style="--share:9.54%"><span>Legal and regulatory Q&amp;A</span><b>2,894</b><i></i></div>
           <div style="--share:2.45%"><span>Reddit travel and relocation</span><b>742</b><i></i></div>
           <div style="--share:2.29%"><span>Study-abroad advisory corpus</span><b>693</b><i></i></div>
-          <div style="--share:.82%"><span>Other verified labels</span><b>248</b><i></i></div>
+          <div style="--share:.54%"><span>F-1 interview records</span><b>164</b><i></i></div>
+          <div style="--share:.28%"><span>Interview guidelines</span><b>84</b><i></i></div>
         </div>
         <aside class="integrity-callout">
           <span class="stamp">Release gate</span>
@@ -163,6 +166,21 @@
           <a href="https://github.com/veerpast/indian-emigration-llm/blob/main/docs/DATA_CARD.md" target="_blank" rel="noreferrer">Read the dataset card</a>
         </aside>
       </div>
+    </section>
+
+    <section class="section study-design" id="method" data-slide>
+      <div class="section-heading">
+        <p class="kicker">Experimental design · thesis chapter 3</p>
+        <h2>One reported test protocol across six models.</h2>
+        <p>The report describes validation-selected LoRA checkpoints and a single-pass evaluation on a stratified 3,030-example test set. These figures describe the research checkpoints, not the three-model GGUF demo.</p>
+      </div>
+      <div class="method-grid">
+        <article><span class="method-label">Dataset</span><strong>30,324</strong><h3>Cleaned pairs</h3><p>Seven thematic categories; mean question length 13.78 words and mean reference-answer length 61.89 words, as reported.</p></article>
+        <article><span class="method-label">Held-out test</span><strong>3,030</strong><h3>Examples per model</h3><p>The thesis reports a stratified 10% test set and validation-only checkpoint selection. Public split identifiers and prediction files are still needed for independent reproduction.</p></article>
+        <article><span class="method-label">Generation</span><strong>512</strong><h3>Maximum new tokens</h3><p>Greedy decoding: no sampling, one beam, repetition penalty 1.0, and seed 20260926. Batch size varies by model.</p></article>
+        <article><span class="method-label">Metrics</span><strong>3</strong><h3>Complementary families</h3><p>SacreBLEU for lexical precision; ROUGE-1/2/Lsum for overlap and coverage; RoBERTa-large BERTScore for semantic similarity.</p></article>
+      </div>
+      <p class="source-note">Source: project thesis, §§3.1–3.5. All benchmark figures on this site are transcribed from that report; the public repository does not yet contain the six-model prediction files or evaluation scripts needed to reproduce them.</p>
     </section>
 
     <section class="section question-desk" id="demo" data-slide>
@@ -188,29 +206,78 @@
 
     <section class="section evaluation" id="evaluation" data-slide>
       <div class="section-heading">
-        <p class="kicker">The paper-quality benchmark</p>
-        <h2>Engineering is complete enough to test. Comparison still needs evidence.</h2>
+        <p class="kicker">Comparative results · thesis chapter 4</p>
+        <h2>Different metrics favor different models.</h2>
+        <p>Reported scores on the same 3,030 held-out prompts. BLEU and ROUGE measure overlap with one reference answer; BERTScore measures contextual similarity. None establishes factual or legal correctness by itself.</p>
       </div>
-      <div class="evaluation-grid">
-        <div class="eval-axis"><span>01</span><h3>Freeze the test set</h3><p>Deduplicate before splitting and group related source threads to prevent leakage.</p></div>
-        <div class="eval-axis"><span>02</span><h3>Compare against bases</h3><p>Use identical prompts and generation settings for base and fine-tuned checkpoints.</p></div>
-        <div class="eval-axis"><span>03</span><h3>Rate what matters</h3><p>Blind human review for correctness, relevance, completeness, and unsupported claims.</p></div>
-        <div class="eval-axis"><span>04</span><h3>Report uncertainty</h3><p>Publish category results, confidence intervals, agreement, latency, RAM, and errors.</p></div>
+      <div class="result-highlights">
+        <article><span>Highest corpus BLEU</span><strong>12.06</strong><h3>Mistral 7B</h3><p>Also the highest ROUGE-1 F1 (0.3320) and fastest reported throughput (3.186 examples/s).</p></article>
+        <article><span>Highest raw BERTScore F1</span><strong>0.8716</strong><h3>Gemma 3 12B</h3><p>Strongest reported semantic alignment; 0.2393 after baseline rescaling.</p></article>
+        <article><span>Highest ROUGE-Lsum F1</span><strong>0.2786</strong><h3>Yi 1.5 34B</h3><p>Near Gemma on BERTScore (0.8708), with much lower reported throughput.</p></article>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Six-model benchmark table" tabindex="0">
+        <table class="research-table">
+          <caption>Six-model thesis benchmark · research checkpoints · 3,030 test examples each</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">Corpus BLEU ↑</th><th scope="col">ROUGE-1 F1 ↑</th><th scope="col">Raw BERTScore F1 ↑</th><th scope="col">Throughput (ex/s) ↑</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mistral 7B Instruct v0.3</th><td>7.2B</td><td><strong>12.06</strong></td><td><strong>0.3320</strong></td><td>0.8637</td><td><strong>3.186</strong></td></tr>
+            <tr><th scope="row">Granite 3.3 8B Instruct</th><td>8.0B</td><td>9.65</td><td>0.3014</td><td>0.8541</td><td>1.975</td></tr>
+            <tr><th scope="row">Qwen3 14B</th><td>14.8B</td><td>9.61</td><td>0.3194</td><td>0.8435</td><td>1.296</td></tr>
+            <tr><th scope="row">Gemma 3 12B IT</th><td>12.2B</td><td>8.45</td><td>0.3245</td><td><strong>0.8716</strong></td><td>0.311</td></tr>
+            <tr><th scope="row">Yi 1.5 34B Chat</th><td>34.4B</td><td>8.43</td><td>0.3200</td><td>0.8708</td><td>0.317</td></tr>
+            <tr><th scope="row">Phi-2</th><td>2.7B</td><td>5.15</td><td>0.2921</td><td>0.8600</td><td>1.657</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="domain-grid" aria-label="Reported theme-level analysis">
+        <article><span>Consular interviews · n = 2,598</span><h3>Personal phrasing varies</h3><p>Gemma has the highest reported raw BERTScore F1 in this group (0.8688). The report notes that personal answers can be valid without matching a single reference closely.</p></article>
+        <article><span>Legal and regulatory theme · n = 289</span><h3>More standardized wording</h3><p>Yi reaches 0.9030 raw BERTScore F1, closely followed by Gemma at 0.9029. Similarity here must still be checked against current official rules.</p></article>
+        <article><span>Community and advisory · n = 143</span><h3>Open-ended prompts are harder</h3><p>Yi leads this group’s reported raw BERTScore F1 (0.8652). Phi-2’s ROUGE-1 F1 falls to 0.1121 on these examples.</p></article>
+      </div>
+      <p class="source-note">Source: thesis Tables 3.2–3.3 and 4.1–4.4. Throughput was measured in the report’s GPU environment and is not a Colab speed prediction. The three currently demoable models are Mistral, Granite, and Qwen. <a href="https://github.com/veerpast/indian-emigration-llm/blob/main/docs/THESIS_RESULTS.md" target="_blank" rel="noreferrer">Read the results record</a>.</p>
+    </section>
+
+    <section class="section error-analysis" id="errors" data-slide>
+      <div class="section-heading">
+        <p class="kicker">Output audit · thesis chapter 5</p>
+        <h2>Formatting errors change the ranking story.</h2>
+        <p>The thesis reports automated checks across 18,180 generated responses. These counts identify visible output artifacts; they do not measure answer truthfulness or show that cleaning alone repairs content errors.</p>
+      </div>
+      <div class="error-grid">
+        <article><span>Mistral 7B</span><strong>42.94%</strong><h3>Prompt-prefix echo</h3><p>Outputs often begin by repeating the question. This can inflate lexical overlap and wastes generation budget.</p></article>
+        <article><span>Granite 8B</span><strong>94.42%</strong><h3>Role-marker leakage</h3><p>A residual assistant boundary appears in reported predictions. The interface should normalize display text.</p></article>
+        <article><span>Qwen3 14B</span><strong>93.76%</strong><h3>Empty reasoning tags</h3><p>Reported outputs frequently contain empty <code>&lt;think&gt;</code> blocks; 86.47% also show role markers.</p></article>
+        <article><span>Yi 34B / Gemma 12B</span><strong>26.44% / 22.34%</strong><h3>Token-cap truncation</h3><p>The reported 512-token limit clips more answers from these models; completeness needs separate assessment.</p></article>
+      </div>
+      <p class="source-note">Source: thesis Table 5.1. Reported rates are descriptive of the stated greedy-decoding run. Prefix trimming and tag removal can improve display cleanliness, but scores should be recomputed after normalization before making a new ranking claim.</p>
+    </section>
+
+    <section class="section limitations" id="limitations" data-slide>
+      <div class="section-heading">
+        <p class="kicker">Interpretation and next steps</p>
+        <h2>What the study supports—and what remains open.</h2>
+        <p>The six-model report is a useful comparative snapshot. The public research record still needs traceable evaluation artifacts and review against up-to-date official information before stronger conclusions are defensible.</p>
       </div>
       <div class="claim-boundary">
-        <div><strong>Supported today</strong><p>Artifacts, configurations, corpus structure, conversion path, streaming runtime.</p></div>
-        <div><strong>Needs benchmark evidence</strong><p>Quality ranking, improvement over base models, regulatory correctness, generalization.</p></div>
+        <div><strong>Reported evidence</strong><p>Six fine-tuned checkpoints, one stated test protocol, lexical and semantic metrics, throughput, and a structured output audit. Three GGUF artifacts and their configurations are available for a live demo.</p></div>
+        <div><strong>Evidence still required</strong><p>Public split manifest and prediction files, reproducible scoring code, base-model baselines, independent factual review, and a documented provenance correction for the Reddit-only dataset.</p></div>
       </div>
+      <div class="next-steps">
+        <article><h3>Reproduce the comparison</h3><p>Archive model revisions, checkpoints, split IDs, raw predictions, metric versions, and exact post-processing rules. Publish results by thematic category.</p></article>
+        <article><h3>Test answer quality</h3><p>Use blind human assessment for correctness, relevance, completeness, and unsupported claims. Evaluate current regulations against dated official sources.</p></article>
+        <article><h3>Strengthen deployment</h3><p>Apply carefully tested output normalization, add citation-grounded retrieval for time-sensitive rules, and keep the demo clearly labeled as an academic prototype.</p></article>
+      </div>
+      <p class="source-note">The thesis notes no zero-shot base-model or retrieval baseline and no large-scale expert review. Its acquisition-source wording conflicts with the confirmed Reddit-only collection history; this site uses the corrected provenance.</p>
     </section>
 
     <section class="closing" data-slide>
       <p class="kicker">Open research record</p>
-      <h2>Inspect the pipeline. Reproduce the artifacts. Challenge the claims.</h2>
+      <h2>Inspect the pipeline. Examine the reported results. Test the live models.</h2>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/veerpast/indian-emigration-llm" target="_blank" rel="noreferrer">Open GitHub</a>
         <a class="button secondary" href="https://drive.google.com/drive/folders/1kypaQhJfw3-65aerFxr4GMpn0wzMKWtG" target="_blank" rel="noreferrer">View model artifacts</a>
       </div>
-      <p class="closing-note">Academic research prototype · Not legal or immigration advice</p>
+      <p class="closing-note">Academic research prototype · Six-model thesis comparison · Three-model live demo · Not legal or immigration advice</p>
     </section>
   </main>
 

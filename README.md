@@ -12,10 +12,13 @@ merging and quantizing them to GGUF `Q4_K_M`; and serving them through
 This is a final-year B.Tech CSE (AI & ML) research project at Adamas University,
 coordinated by **Dr. Tamal Ghosh**.
 
-> **Research status:** three of six planned model families are fully represented
-> in the current repository/Drive artifacts. The project does not yet publish a
-> complete comparative benchmark, so it makes no unsupported “best model” claim.
-> Model outputs are not legal or immigration advice.
+> **Research status:** the November 2026 thesis reports a six-model comparison
+> on 3,030 held-out examples per model. Three model families are currently
+> represented by public configuration evidence and live-demo GGUF artifacts.
+> The [results record](docs/THESIS_RESULTS.md) transcribes the thesis figures;
+> raw predictions and scoring code are not yet public, so the benchmark is not
+> independently reproducible from this repository. Model outputs are not legal
+> or immigration advice.
 
 ## What is verified
 
@@ -28,6 +31,8 @@ coordinated by **Dr. Tamal Ghosh**.
   provides live streaming inference without downloading base models or converting
   adapters.
 - A presentation site and a reproducible structural dataset audit.
+- A thesis-based [six-model results record](docs/THESIS_RESULTS.md), explicitly
+  separated from the three-model GGUF demo and from independently verified runs.
 
 ## Run the three-model demo in Google Colab
 
@@ -284,14 +289,18 @@ configuration, artifact size/location, runtime status, generation controls,
 example questions, and streamed output. The link exists only while the Colab
 runtime is connected.
 
-The website intentionally shows the three currently verified models. It will be
-expanded to all six models after the remaining model identities, parameters,
-and evaluation scores are available.
+The website presents the thesis-reported comparison of all six models and
+identifies the three currently available GGUF models as the live-demo subset.
+See the [results record](docs/THESIS_RESULTS.md) for figures, provenance notes,
+and limits of independent verification.
 
-## Evaluation plan for the paper
+## Evaluation status and next steps
 
-A defensible comparison should use the same frozen, leakage-controlled test set
-for every base and fine-tuned model.
+The thesis reports a common 3,030-example test protocol and six-model lexical,
+semantic, throughput, and structural-output results. The public repository does
+not yet include the split manifest, raw predictions, or scoring code. The next
+paper-quality evaluation should reproduce those figures and compare the
+fine-tuned checkpoints with their untouched base models.
 
 | Dimension | Suggested measurement |
 |---|---|
@@ -316,6 +325,7 @@ analysis. Avoid treating lexical overlap as factual correctness.
 │   ├── DATA_CARD.md
 │   ├── MODEL_CARD.md
 │   ├── REPRODUCIBILITY.md
+│   ├── THESIS_RESULTS.md
 │   └── workflow_guide.md
 ├── models_for_drive/             # configs/tokenizers; weights ignored by Git
 ├── notebooks/

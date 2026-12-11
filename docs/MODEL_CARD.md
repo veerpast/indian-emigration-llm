@@ -49,10 +49,12 @@ top-p 0.9.
 ## Evaluation status
 
 The repository currently verifies artifact presence, configuration, and the
-conversion/inference path. It does **not** yet contain a complete, independently
-reproducible benchmark with held-out splits, baselines, confidence intervals,
-or human-rating agreement. Do not present the models as outperforming a
-baseline until those results are produced.
+conversion/inference path. The thesis reports a six-model comparison; see the
+[results record](THESIS_RESULTS.md). The repository does **not** yet contain the
+split manifest, raw predictions, and scoring code needed to reproduce those
+figures independently. It also lacks base-model baselines and human-rating
+agreement. Do not present the models as outperforming a base model until such
+a comparison is completed.
 
 Recommended minimum evaluation:
 
