@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A six-model research comparison for Indian immigration question answering, with a three-model GGUF demonstration.">
+  <meta name="description" content="Six fine-tuned open language models compared on a Reddit-derived Indian emigration question-answering dataset.">
   <meta name="theme-color" content="#0b1f33">
   <title>Indian Emigration LLM Research</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261211d">
+  <link rel="stylesheet" href="assets/styles.css?v=20261211g">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,11 +20,11 @@
       <span>Emigration LLM Lab</span>
     </a>
     <nav aria-label="Primary navigation">
+      <a href="#evaluation">Results</a>
       <a href="#pipeline">Pipeline</a>
       <a href="#models">Models</a>
       <a href="#corpus">Dataset</a>
-      <a href="#evaluation">Results</a>
-      <a href="#demo">Demo</a>
+      <a href="#demo">Deployment</a>
     </nav>
     <button class="present-button" id="presentButton" type="button">Present</button>
   </header>
@@ -33,10 +33,10 @@
     <section class="hero" id="top" data-slide>
       <div class="hero-copy">
         <p class="kicker">Adamas University · B.Tech CSE (AI &amp; ML) · November 2026</p>
-        <h1>Six models studied. Three ready to demonstrate.</h1>
-        <p class="hero-lede">A comparative study of LoRA-adapted language models on 30,324 cleaned Reddit-derived question–answer pairs. The thesis reports six-model evaluation on 3,030 held-out examples; three quantized GGUF models are available for live Colab inference.</p>
+        <h1>Six models. One research question.</h1>
+        <p class="hero-lede">We built a 30,324-pair dataset from cleaned Reddit discussions, fine-tuned six open-weight models on college HPC, and compared their answers on the same 3,030 held-out questions.</p>
         <div class="hero-actions">
-          <a class="button primary" href="https://colab.research.google.com/github/veerpast/indian-emigration-llm/blob/main/notebooks/Final_LLM_Pipeline.ipynb" target="_blank" rel="noreferrer">Run in Colab</a>
+          <a class="button primary" href="#evaluation">Explore the results</a>
           <a class="button secondary" href="https://github.com/veerpast/indian-emigration-llm" target="_blank" rel="noreferrer">Read the repository</a>
         </div>
         <p class="authors">Piyush Pratap Singh &amp; Veerpratap Singh Tomar<br><span>Project guide: Dr. Tamal Ghosh</span></p>
@@ -44,8 +44,8 @@
 
       <div class="route-panel" aria-label="Research pipeline overview">
         <svg class="route-map" viewBox="0 0 620 600" role="img" aria-labelledby="routeTitle routeDesc">
-          <title id="routeTitle">Route from corpus to deployment</title>
-          <desc id="routeDesc">Five connected research stages: corpus, HPC training, adapters, Colab quantization, and live inference.</desc>
+          <title id="routeTitle">Route from Reddit corpus to six-model evaluation</title>
+          <desc id="routeDesc">Four connected research stages: cleaned Reddit corpus, college HPC training, six fine-tuned models, and eighteen thousand one hundred eighty test answers.</desc>
           <path class="route-shadow" d="M74 92 C220 92 151 230 308 230 S420 354 540 354 S430 510 288 510"/>
           <path class="route-line" d="M74 92 C220 92 151 230 308 230 S420 354 540 354 S430 510 288 510"/>
           <g class="route-stop" transform="translate(74 92)">
@@ -58,55 +58,79 @@
           </g>
           <g class="route-stop" transform="translate(540 354)">
             <circle r="19"/><circle class="inner" r="7"/>
-            <text x="-190" y="-6">3 demo adapters</text><text class="route-note" x="-190" y="17">parameter-efficient</text>
+            <text x="-190" y="-6">6 open models</text><text class="route-note" x="-190" y="17">fine-tuned with LoRA</text>
           </g>
           <g class="route-stop" transform="translate(288 510)">
             <circle r="19"/><circle class="inner" r="7"/>
-            <text x="34" y="-6">18.31 GB</text><text class="route-note" x="34" y="17">quantized artifacts</text>
+            <text x="34" y="-6">18,180 answers</text><text class="route-note" x="34" y="17">shared test set</text>
           </g>
         </svg>
-        <div class="route-caption"><span>Research route</span><strong>HPC → Colab → llama.cpp</strong></div>
+        <div class="route-caption"><span>Research route</span><strong>Reddit → HPC → evaluation</strong></div>
       </div>
     </section>
 
     <section class="proof-strip" aria-label="Verified project facts">
       <div><strong>30,324</strong><span>cleaned Q&amp;A pairs</span></div>
-      <div><strong>6</strong><span>models in thesis comparison</span></div>
-      <div><strong>3,030</strong><span>reported test examples</span></div>
-      <div><strong>3</strong><span>live-demo GGUF artifacts</span></div>
+      <div><strong>6</strong><span>fine-tuned models</span></div>
+      <div><strong>3,030</strong><span>shared test questions</span></div>
+      <div><strong>18,180</strong><span>evaluated answers</span></div>
     </section>
+
+    <section class="section evaluation" id="evaluation" data-slide>
+      <div class="section-heading">
+        <p class="kicker">Results · six-model comparison</p>
+        <h2>The main result, up front.</h2>
+        <p>All six fine-tuned models answered the same 3,030 held-out questions. BLEU and ROUGE compare answer wording; BERTScore estimates meaning similarity. Speed was measured in the thesis GPU environment. These are reference-similarity scores, not a factual accuracy or legal-validity test.</p>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Six-model benchmark table" tabindex="0">
+        <table class="research-table">
+          <caption>Thesis scores · 3,030 test answers per model</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Size</th><th scope="col">BLEU</th><th scope="col">ROUGE-1 F1</th><th scope="col">ROUGE-Lsum F1</th><th scope="col">BERTScore F1 raw</th><th scope="col">BERTScore F1 rescaled</th><th scope="col">Answers/s</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Phi-2</th><td>2.7B</td><td>5.15</td><td>0.2921</td><td>0.2550</td><td>0.8600</td><td>0.1707</td><td>1.657</td></tr>
+            <tr><th scope="row">Mistral 7B Instruct v0.3</th><td>7.2B</td><td>12.06</td><td>0.3320</td><td>0.2603</td><td>0.8637</td><td>0.1926</td><td>3.186</td></tr>
+            <tr><th scope="row">Granite 3.3 8B Instruct</th><td>8.0B</td><td>9.65</td><td>0.3014</td><td>0.2434</td><td>0.8541</td><td>0.1355</td><td>1.975</td></tr>
+            <tr><th scope="row">Gemma 3 12B IT</th><td>12.2B</td><td>8.45</td><td>0.3245</td><td>0.2756</td><td>0.8716</td><td>0.2393</td><td>0.311</td></tr>
+            <tr><th scope="row">Qwen3 14B</th><td>14.8B</td><td>9.61</td><td>0.3194</td><td>0.2616</td><td>0.8435</td><td>0.0727</td><td>1.296</td></tr>
+            <tr><th scope="row">Yi 1.5 34B Chat</th><td>34.4B</td><td>8.43</td><td>0.3200</td><td>0.2786</td><td>0.8708</td><td>0.2342</td><td>0.317</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">The six local result folders contain 3,030 matching test examples each; their aggregate scores agree with the thesis. These numbers describe the research checkpoints, not GGUF inference. Raw predictions and scoring code are not in the public repository. <a href="https://github.com/veerpast/indian-emigration-llm/blob/main/docs/THESIS_RESULTS.md" target="_blank" rel="noreferrer">Read the results record</a>.</p>
+    </section>
+
 
     <section class="section pipeline" id="pipeline" data-slide>
       <div class="section-heading">
         <p class="kicker">What we built</p>
-        <h2>One pipeline from posts to live answers.</h2>
-        <p>We prepared the dataset, fine-tuned on college HPC, evaluated the models, and built a three-model demo for Colab.</p>
+        <h2>From Reddit posts to a fair comparison.</h2>
+        <p>Our semester work covered data preparation, HPC fine-tuning, controlled testing, metric analysis, and response inspection.</p>
       </div>
       <ol class="pipeline-list">
         <li>
           <span class="stage">Dataset</span>
-          <div><h3>Scrape and prepare Reddit Q&amp;A</h3><p>Clean posts, normalize text, keep privacy-safe placeholders, and organize 30,324 question–answer pairs into seven topics.</p></div>
+          <div><h3>Collect and prepare Reddit Q&amp;A</h3><p>Scrape discussions, clean and normalize text, and organize 30,324 question–answer pairs into seven topic labels.</p></div>
           <span class="stage-output">30,324 pairs</span>
         </li>
         <li>
           <span class="stage">Train</span>
-          <div><h3>Fine-tune on college HPC</h3><p>Use LoRA to adapt six open-weight models. Three adapter configurations are available in the public repository.</p></div>
-          <span class="stage-output">6 models studied</span>
+          <div><h3>Fine-tune six models on college HPC</h3><p>Use parameter-efficient LoRA adaptation and retain a checkpoint for each of six model families.</p></div>
+          <span class="stage-output">6 checkpoints</span>
         </li>
         <li>
-          <span class="stage">Merge</span>
-          <div><h3>Merge the demo adapters</h3><p>Combine each of the three available adapters with its base model, processing one weight shard at a time.</p></div>
-          <span class="stage-output">3 merged models</span>
+          <span class="stage">Test</span>
+          <div><h3>Generate answers on one test set</h3><p>Each fine-tuned model answers the same 3,030 held-out questions with greedy decoding and a 512-token limit.</p></div>
+          <span class="stage-output">18,180 answers</span>
         </li>
         <li>
-          <span class="stage">Quantize</span>
-          <div><h3>Make smaller GGUF files</h3><p>Convert the three merged models to Q4_K_M GGUF files for a practical GPU demo.</p></div>
-          <span class="stage-output">3 Drive artifacts</span>
+          <span class="stage">Score</span>
+          <div><h3>Measure answer similarity and speed</h3><p>Compare BLEU, ROUGE, BERTScore, and test-environment throughput across all six models.</p></div>
+          <span class="stage-output">6 result sets</span>
         </li>
         <li>
-          <span class="stage">Demonstrate</span>
-          <div><h3>Run a live Gradio interface</h3><p>Colab loads one selected GGUF model through llama.cpp and streams its answer into Gradio.</p></div>
-          <span class="stage-output">3-model demo</span>
+          <span class="stage">Inspect</span>
+          <div><h3>Examine the actual responses</h3><p>Audit prompt echoes, role markers, empty thinking tags, and answers cut off at the token limit.</p></div>
+          <span class="stage-output">Output audit</span>
         </li>
       </ol>
     </section>
@@ -114,14 +138,14 @@
     <section class="section outcomes" id="outcomes" data-slide>
       <div class="section-heading">
         <p class="kicker">Semester outcomes</p>
-        <h2>Research, data, models, and a working demo.</h2>
+        <h2>What we accomplished this semester.</h2>
         <p>Our research question: after fine-tuning, how do open models compare on answer similarity, speed, and output quality for Indian emigration Q&amp;A?</p>
       </div>
       <div class="outcome-grid">
         <article><span>Dataset built</span><strong>30,324</strong><h3>Cleaned Reddit Q&amp;A pairs</h3><p>Collected, preprocessed, categorized, and audited the CSV.</p></article>
-        <article><span>Models researched</span><strong>6</strong><h3>LoRA fine-tuned models</h3><p>Trained on college HPC, as documented in the thesis.</p></article>
-        <article><span>Prototype created</span><strong>3</strong><h3>Quantized GGUF models</h3><p>Prepared for the Colab and Gradio live demonstration.</p></article>
-        <article><span>Results analyzed</span><strong>18,180</strong><h3>Reported test responses</h3><p>Compared scores, speed, and formatting across six models.</p></article>
+        <article><span>Models trained</span><strong>6</strong><h3>LoRA fine-tuned models</h3><p>Trained on college HPC across six model families.</p></article>
+        <article><span>Test protocol</span><strong>3,030</strong><h3>Shared held-out questions</h3><p>Each model was evaluated on the same questions.</p></article>
+        <article><span>Results analyzed</span><strong>18,180</strong><h3>Generated test responses</h3><p>Compared scores, speed, and output formatting.</p></article>
       </div>
     </section>
 
@@ -152,111 +176,68 @@
 
     <section class="section models" id="models" data-slide>
       <div class="section-heading compact">
-        <p class="kicker">Models and artifacts</p>
-        <h2>Six compared. Three ready to run live.</h2>
-        <p>Use these three GGUF models in the Colab demo. The thesis also compares Phi-2, Gemma 3 12B, and Yi 1.5 34B.</p>
+        <p class="kicker">The six-model study</p>
+        <h2>One test set, six model families.</h2>
+        <p>Each fine-tuned checkpoint contributed 3,030 predictions to the comparison. Model size alone did not determine which metric it led.</p>
       </div>
-      <div class="model-workbench">
-        <div class="model-tabs" role="tablist" aria-label="Model selection">
-          <button role="tab" aria-selected="true" aria-controls="modelPanel" data-model="mistral">Mistral 7B</button>
-          <button role="tab" aria-selected="false" aria-controls="modelPanel" data-model="granite">Granite 8B</button>
-          <button role="tab" aria-selected="false" aria-controls="modelPanel" data-model="qwen">Qwen3 14B</button>
-        </div>
-        <div class="model-panel" id="modelPanel" role="tabpanel" aria-live="polite">
-          <div class="artifact-mass">
-            <span id="modelSize">4.37</span>
-            <small>GB · Q4_K_M</small>
-          </div>
-          <div class="model-detail">
-            <h3 id="modelName">Mistral 7B Instruct v0.3</h3>
-            <p id="modelRepo">mistralai/Mistral-7B-Instruct-v0.3</p>
-            <dl>
-              <div><dt>LoRA rank</dt><dd id="modelRank">64</dd></div>
-              <div><dt>Alpha</dt><dd id="modelAlpha">128</dd></div>
-              <div><dt>Dropout</dt><dd id="modelDropout">0.05</dd></div>
-              <div><dt>Recipe</dt><dd id="modelRecipe">3 epochs · lr 1e-4*</dd></div>
-            </dl>
-            <p class="evidence-note" id="modelNote">*Optimizer recipe is reported in the project log; no Mistral run_config.json is present.</p>
-          </div>
-        </div>
+      <div class="six-model-grid">
+        <article><span>01 · 2.7B parameters</span><h3>Phi-2</h3><p>Smallest model. Its BLEU was 5.15; 25.97% of answers reached the 512-token cap.</p></article>
+        <article><span>02 · 7.2B parameters</span><h3>Mistral 7B</h3><p>Highest BLEU (12.06) and test-environment throughput (3.186 answers/s); prompt echo appeared in the output audit.</p></article>
+        <article><span>03 · 8.0B parameters</span><h3>Granite 8B</h3><p>BLEU was 9.65. Its response audit found role-marker leakage that needs cleanup before display.</p></article>
+        <article><span>04 · 12.2B parameters</span><h3>Gemma 3 12B</h3><p>Highest raw BERTScore F1 (0.8716), showing strong reference-answer meaning similarity.</p></article>
+        <article><span>05 · 14.8B parameters</span><h3>Qwen3 14B</h3><p>BLEU was 9.61. Empty thinking tags and role markers affected presentation quality.</p></article>
+        <article><span>06 · 34.4B parameters</span><h3>Yi 1.5 34B</h3><p>Highest ROUGE-Lsum F1 (0.2786); 26.44% of responses reached the token cap.</p></article>
       </div>
-    </section>
-
-    <section class="section question-desk" id="demo" data-slide>
-      <div class="section-heading compact">
-        <p class="kicker">Live demonstration</p>
-        <h2>Ask the fine-tuned models yourself.</h2>
-        <p>The model responses come from the Colab notebook and Gradio interface. This website presents the research; it does not generate answers.</p>
-      </div>
-      <div class="demo-shell">
-        <div class="demo-steps">
-          <h3>Three steps on Colab</h3>
-          <ol>
-            <li><strong>Open the notebook</strong><span>Mount Drive and check the three GGUF files.</span></li>
-            <li><strong>Select a model</strong><span>Choose Mistral, Granite, or Qwen in Gradio.</span></li>
-            <li><strong>Ask and compare</strong><span>Use the same question to observe each response.</span></li>
-          </ol>
-        </div>
-        <article class="demo-invite">
-          <span class="demo-label">Suggested demo prompt</span>
-          <blockquote>“How should a student explain their choice of university in a visa interview?”</blockquote>
-          <p>Switch models and compare clarity, relevance, and formatting. The notebook runs one model at a time so it fits a Colab GPU.</p>
-          <a class="button primary" href="https://colab.research.google.com/github/veerpast/indian-emigration-llm/blob/main/notebooks/Final_LLM_Pipeline.ipynb" target="_blank" rel="noreferrer">Open the Colab demo</a>
-          <small>A live response requires the Colab runtime to be running.</small>
-        </article>
-      </div>
-    </section>
-
-    <section class="section evaluation" id="evaluation" data-slide>
-      <div class="section-heading">
-        <p class="kicker">Six-model comparison</p>
-        <h2>Same questions. Different strengths.</h2>
-        <p>The thesis reports tests on 3,030 held-out questions per model. BLEU and ROUGE compare wording with reference answers; BERTScore compares meaning. Higher scores do not prove legal correctness.</p>
-      </div>
-      <div class="result-highlights">
-        <article><span>Evaluation size</span><strong>18,180</strong><h3>Generated answers</h3><p>Six models each answered the same 3,030 test questions, according to the thesis.</p></article>
-        <article><span>Best word overlap</span><strong>12.06</strong><h3>Mistral 7B</h3><p>Highest reported BLEU score and fastest inference in the comparison.</p></article>
-        <article><span>Best meaning similarity</span><strong>0.8716</strong><h3>Gemma 3 12B</h3><p>Highest reported raw BERTScore F1. It is part of the thesis comparison, not the live demo.</p></article>
-      </div>
-      <div class="table-scroll" role="region" aria-label="Six-model benchmark table" tabindex="0">
-        <table class="research-table">
-          <caption>Thesis-reported scores and inference speed</caption>
-          <thead><tr><th scope="col">Model</th><th scope="col">Size</th><th scope="col">BLEU</th><th scope="col">ROUGE-1 F1</th><th scope="col">Raw BERTScore F1</th><th scope="col">Answers/s</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Mistral 7B Instruct v0.3</th><td>7.2B</td><td><strong>12.06</strong></td><td><strong>0.3320</strong></td><td>0.8637</td><td><strong>3.186</strong></td></tr>
-            <tr><th scope="row">Granite 3.3 8B Instruct</th><td>8.0B</td><td>9.65</td><td>0.3014</td><td>0.8541</td><td>1.975</td></tr>
-            <tr><th scope="row">Qwen3 14B</th><td>14.8B</td><td>9.61</td><td>0.3194</td><td>0.8435</td><td>1.296</td></tr>
-            <tr><th scope="row">Gemma 3 12B IT</th><td>12.2B</td><td>8.45</td><td>0.3245</td><td><strong>0.8716</strong></td><td>0.311</td></tr>
-            <tr><th scope="row">Yi 1.5 34B Chat</th><td>34.4B</td><td>8.43</td><td>0.3200</td><td>0.8708</td><td>0.317</td></tr>
-            <tr><th scope="row">Phi-2</th><td>2.7B</td><td>5.15</td><td>0.2921</td><td>0.8600</td><td>1.657</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="source-note">Scores and speed are reported in the thesis for its research checkpoints, not the GGUF demo. The public repository does not yet include raw predictions or scoring code. <a href="https://github.com/veerpast/indian-emigration-llm/blob/main/docs/THESIS_RESULTS.md" target="_blank" rel="noreferrer">Read the full results record</a>.</p>
     </section>
 
     <section class="section error-analysis" id="takeaways" data-slide>
       <div class="section-heading">
         <p class="kicker">What we learned</p>
         <h2>Scores are only part of model quality.</h2>
-        <p>We compared speed and answer similarity, then inspected how the models actually wrote their responses. The report found three clear patterns.</p>
+        <p>The scores show trade-offs, while the response audit reveals formatting and length issues. We cannot infer factual accuracy from answer similarity alone.</p>
       </div>
       <div class="takeaway-grid">
         <article><span>Finding 1</span><h3>Mistral was fast and concise.</h3><p>It led on BLEU and throughput, although the report found it sometimes repeated the question before answering.</p></article>
         <article><span>Finding 2</span><h3>Gemma led on meaning similarity.</h3><p>Its BERTScore was highest. More parameters did not automatically produce the best result on every metric.</p></article>
         <article><span>Finding 3</span><h3>Formatting needs attention.</h3><p>Granite and Qwen sometimes emitted model-control text. A clean interface should remove those artifacts before showing answers.</p></article>
       </div>
-      <p class="source-note">Next research steps: publish the evaluation files, compare with untuned base models, and have experts assess factual accuracy. Generated answers are for research and interview practice, not legal advice.</p>
+      <p class="source-note">Next research steps: release a privacy-reviewed evaluation set, add untuned base-model comparisons, and ask domain experts to assess factual accuracy against dated official guidance. Generated answers are for research and interview practice, not legal advice.</p>
     </section>
+
+    <section class="section question-desk" id="demo" data-slide>
+      <div class="section-heading compact">
+        <p class="kicker">Compute-aware deployment</p>
+        <h2>A smaller format for an optional live demonstration.</h2>
+        <p>After the six-model study, three selected checkpoints were merged and exported as Q4_K_M GGUF files. This is a deployment extension, separate from the thesis benchmark.</p>
+      </div>
+      <div class="demo-shell">
+        <div class="demo-steps">
+          <h3>Practical deployment path</h3>
+          <ol>
+            <li><strong>Quantize</strong><span>Prepare GGUF files for Mistral, Granite, and Qwen.</span></li>
+            <li><strong>Move inference off the laptop</strong><span>An 8 GB MacBook is too limited for a reliable six-model local demo.</span></li>
+            <li><strong>Run one model at a time</strong><span>Colab loads a selected GGUF through llama.cpp and shows answers in Gradio.</span></li>
+          </ol>
+        </div>
+        <article class="demo-invite">
+          <span class="demo-label">If compute is available</span>
+          <blockquote>Run a live comparison in Colab.</blockquote>
+          <p>The notebook selects one of the three exported models. The research findings on this site stand on the six-model evaluation even when a live GPU session is unavailable.</p>
+          <a class="button primary" href="https://colab.research.google.com/github/veerpast/indian-emigration-llm/blob/main/notebooks/Final_LLM_Pipeline.ipynb" target="_blank" rel="noreferrer">Open the optional Colab notebook</a>
+          <small>Requires access to the Drive GGUF files and an active Colab runtime.</small>
+        </article>
+      </div>
+    </section>
+
 
     <section class="closing" data-slide>
       <p class="kicker">Open research record</p>
-      <h2>Inspect the pipeline. Examine the reported results. Test the live models.</h2>
+      <h2>Six models. A shared benchmark. Clear next questions.</h2>
       <div class="hero-actions">
         <a class="button primary" href="https://github.com/veerpast/indian-emigration-llm" target="_blank" rel="noreferrer">Open GitHub</a>
-        <a class="button secondary" href="https://drive.google.com/drive/folders/1kypaQhJfw3-65aerFxr4GMpn0wzMKWtG" target="_blank" rel="noreferrer">View model artifacts</a>
+        <a class="button secondary" href="https://github.com/veerpast/indian-emigration-llm/blob/main/docs/THESIS_RESULTS.md" target="_blank" rel="noreferrer">Read the results record</a>
       </div>
-      <p class="closing-note">Academic research prototype · Six-model thesis comparison · Three-model live demo · Not legal or immigration advice</p>
+      <p class="closing-note">Academic research prototype · Six-model thesis comparison · Not legal or immigration advice</p>
     </section>
   </main>
 
@@ -267,12 +248,12 @@
 
   <div class="presentation-controls" id="presentationControls" hidden>
     <button type="button" id="previousSlide" aria-label="Previous section">Previous</button>
-    <span id="slideCounter" aria-live="polite">1 / 7</span>
+    <span id="slideCounter" aria-live="polite">1 / 9</span>
     <button type="button" id="nextSlide" aria-label="Next section">Next</button>
     <button type="button" id="exitPresentation">Exit</button>
   </div>
 
-  <script src="assets/app.js?v=20261211b"></script>
+  <script src="assets/app.js?v=20261211d"></script>
 </body>
 </html>
 

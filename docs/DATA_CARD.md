@@ -2,7 +2,8 @@
 
 ## Summary
 
-The local research corpus contains **30,324** question-answer pairs scraped from
+The benchmark-aligned local file is `Upload/indian_emigration_qa_preprocessed.csv`.
+It contains **30,324** question-answer pairs scraped from
 Reddit, then cleaned and pre-processed into three columns: `question`, `answer`,
 and `source`. Despite its name, `source` is a derived category label rather than
 an acquisition-origin field. The corpus covers consular interviews, student
@@ -41,6 +42,10 @@ candidate rows locally and redact or remove any direct identifiers before
 training, demonstration, or release. The raw rows are not reproduced here.
 
 These measurements establish structure, not truthfulness or legal accuracy.
+The audit was rerun on the attached preprocessed CSV on 11 December 2026 and
+returned the same row count, category totals, duplicate counts, and privacy flags.
+The older local `indian_emigration_qa_purified.csv` has 8,690 different exact
+rows despite identical totals and should not be substituted for this benchmark.
 
 ## Intended uses
 
@@ -94,7 +99,7 @@ confirms approval. This guardrail does not itself grant or prove permission.
 Run the structural audit with:
 
 ```bash
-python3 scripts/validate_dataset.py /path/to/indian_emigration_qa_purified.csv --json
+python3 scripts/validate_dataset.py /path/to/indian_emigration_qa_preprocessed.csv --json
 ```
 
 ## Known limitations

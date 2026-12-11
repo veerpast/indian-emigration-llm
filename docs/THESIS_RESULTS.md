@@ -1,12 +1,14 @@
 # Thesis results record
 
-This page records the numerical results reported in *Comparative Evaluation of Parameter-Efficient Fine-Tuned Large Language Models for Indian Immigration and Consular Question Answering* (Piyush Pratap Singh and Veerpratap Singh Tomar, November 2026). It is a transcription of the report for the [presentation site](https://indian-emigration-llm-research.silkenbay32.chatgpt.site), not a rerun of the experiments.
+This page records the numerical results reported in *Comparative Evaluation of Parameter-Efficient Fine-Tuned Large Language Models for Indian Immigration and Consular Question Answering* (Piyush Pratap Singh and Veerpratap Singh Tomar, November 2026). The figures have been checked against six local `summary.json` files for the [presentation site](https://indian-emigration-llm-research.silkenbay32.chatgpt.site); this is not an independent rerun of inference or scoring.
 
 ## Scope and provenance
 
 The report describes LoRA adaptation of six models using 30,324 cleaned question–answer pairs and evaluation on 3,030 held-out examples per model (18,180 predictions). **The project owner has confirmed that the underlying dataset was scraped entirely from Reddit and then cleaned/preprocessed.** The report's description of seven separate acquisition sources, including direct USCIS/DOS material, conflicts with that account. Accordingly, this repository treats the seven values in the CSV's `source` column as **thematic category labels**, not verified acquisition origins. The thesis wording should be corrected before using it as a provenance statement in a paper.
 
-The public repository currently contains configuration evidence and GGUF demo artifacts for **Mistral 7B, Granite 8B, and Qwen3 14B**. It does not contain the six-model split manifest, prediction files, evaluation scripts, or complete training logs. The tables below therefore report the thesis figures without claiming independent reproducibility. The GGUF files are for a separate interactive demonstration; the report's scores should not be presented as measured GGUF or Colab performance.
+The local `Upload/final_{phi,mistral,granite,gemma,qwen,yi}/` folders contain a `summary.json`, `predictions.csv`, and `evaluation_raw.csv` for each model. We checked that each prediction file has 3,030 unique test IDs, that its evaluation file contains the same IDs, and that all six prediction files have the same ordered IDs, questions, reference answers, category labels, and group IDs. The reported aggregate BLEU, ROUGE-1 F1, raw BERTScore F1, and throughput agree with the six summaries at the displayed precision. These files are kept out of the public repository pending privacy and redistribution review. The public repository still lacks a full split manifest, scoring code, and complete training logs, so independent end-to-end reproduction remains unavailable. The three GGUF files are a separate interactive prototype; the table below is not measured GGUF or Colab performance.
+
+The attached `Upload/indian_emigration_qa_preprocessed.csv` contains all 3,030 test question/reference/category triples. The older local `indian_emigration_qa_purified.csv` differs in 8,690 exact rows and contains only 2,164 of those test triples. Both have 30,324 rows and the same seven category totals; the older file must not be treated as the benchmark snapshot. Neither file is published.
 
 ## Reported evaluation protocol
 
@@ -17,14 +19,14 @@ The public repository currently contains configuration evidence and GGUF demo ar
 
 ## Six-model comparison
 
-| Model | Parameters | Corpus BLEU | ROUGE-1 F1 | Raw BERTScore F1 | Rescaled BERTScore F1 | Examples/s |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mistral 7B Instruct v0.3 | 7.2B | **12.06** | **0.3320** | 0.8637 | 0.1926 | **3.186** |
-| Granite 3.3 8B Instruct | 8.0B | 9.65 | 0.3014 | 0.8541 | 0.1355 | 1.975 |
-| Qwen3 14B | 14.8B | 9.61 | 0.3194 | 0.8435 | 0.0727 | 1.296 |
-| Gemma 3 12B IT | 12.2B | 8.45 | 0.3245 | **0.8716** | **0.2393** | 0.311 |
-| Yi 1.5 34B Chat | 34.4B | 8.43 | 0.3200 | 0.8708 | 0.2342 | 0.317 |
-| Phi-2 | 2.7B | 5.15 | 0.2921 | 0.8600 | 0.1707 | 1.657 |
+| Model | Parameters | Corpus BLEU | ROUGE-1 F1 | ROUGE-Lsum F1 | Raw BERTScore F1 | Rescaled BERTScore F1 | Examples/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Phi-2 | 2.7B | 5.15 | 0.2921 | 0.2550 | 0.8600 | 0.1707 | 1.657 |
+| Mistral 7B Instruct v0.3 | 7.2B | **12.06** | **0.3320** | 0.2603 | 0.8637 | 0.1926 | **3.186** |
+| Granite 3.3 8B Instruct | 8.0B | 9.65 | 0.3014 | 0.2434 | 0.8541 | 0.1355 | 1.975 |
+| Gemma 3 12B IT | 12.2B | 8.45 | 0.3245 | 0.2756 | **0.8716** | **0.2393** | 0.311 |
+| Qwen3 14B | 14.8B | 9.61 | 0.3194 | 0.2616 | 0.8435 | 0.0727 | 1.296 |
+| Yi 1.5 34B Chat | 34.4B | 8.43 | 0.3200 | **0.2786** | 0.8708 | 0.2342 | 0.317 |
 
 The report also gives Yi the highest ROUGE-Lsum F1 (0.2786). These scores compare predictions with reference answers. They do **not** establish current regulatory correctness, generalization to unseen situations, or an improvement over untuned base models. In particular, the report notes that Mistral frequently echoes prompt text, which can increase n-gram overlap.
 

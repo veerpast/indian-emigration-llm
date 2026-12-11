@@ -1,7 +1,7 @@
 .PHONY: validate test serve
 
 validate:
-	python3 scripts/validate_dataset.py indian_emigration_qa_purified.csv
+	python3 scripts/validate_dataset.py Upload/indian_emigration_qa_preprocessed.csv
 
 test:
 	pytest -q

@@ -4,21 +4,21 @@
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/veerpast/indian-emigration-llm/blob/main/notebooks/Final_LLM_Pipeline.ipynb)
 [![Quality checks](https://github.com/veerpast/indian-emigration-llm/actions/workflows/quality.yml/badge.svg)](https://github.com/veerpast/indian-emigration-llm/actions/workflows/quality.yml)
 
-An academic pipeline for adapting open-source instruction models to Indian
-emigration, visa interview, and regulatory question answering with LoRA;
-merging and quantizing them to GGUF `Q4_K_M`; and serving them through
-`llama.cpp` with a streaming Gradio interface.
+An academic comparison of six open-weight language models adapted with LoRA
+for Indian emigration, visa interview, and regulatory question answering.
+The project also exports three selected models to GGUF `Q4_K_M` for an optional
+Colab and Gradio demonstration.
 
 This is a final-year B.Tech CSE (AI & ML) research project at Adamas University,
 coordinated by **Dr. Tamal Ghosh**.
 
-> **Research status:** the November 2026 thesis reports a six-model comparison
-> on 3,030 held-out examples per model. Three model families are currently
-> represented by public configuration evidence and live-demo GGUF artifacts.
-> The [results record](docs/THESIS_RESULTS.md) transcribes the thesis figures;
-> raw predictions and scoring code are not yet public, so the benchmark is not
-> independently reproducible from this repository. Model outputs are not legal
-> or immigration advice.
+> **Research status:** the November 2026 thesis compares six fine-tuned models
+> on the same 3,030 held-out examples each. Local summary and prediction files
+> now exist for all six and support the reported aggregate scores and shared
+> test set. The [results record](docs/THESIS_RESULTS.md) explains the evidence;
+> raw predictions and scoring code are not public, so the benchmark is not
+> independently reproducible from this repository. Three GGUF exports are a
+> separate deployment prototype. Model outputs are not legal or immigration advice.
 
 ## What is verified
 
@@ -31,8 +31,12 @@ coordinated by **Dr. Tamal Ghosh**.
   provides live streaming inference without downloading base models or converting
   adapters.
 - A presentation site and a reproducible structural dataset audit.
-- A thesis-based [six-model results record](docs/THESIS_RESULTS.md), explicitly
-  separated from the three-model GGUF demo and from independently verified runs.
+- Six local evaluation summaries and per-example files, one per fine-tuned
+  model, each containing 3,030 matching test IDs and questions. Their aggregate
+  metrics agree with the thesis; these local files are excluded from Git pending
+  a privacy and redistribution review.
+- A [six-model results record](docs/THESIS_RESULTS.md), explicitly separated
+  from the three-model GGUF deployment prototype.
 
 ## Run the three-model demo in Google Colab
 
@@ -108,7 +112,8 @@ Large model weights are intentionally excluded from Git history.
 
 ## Dataset
 
-The local CSV has exactly three fields:
+The benchmark-aligned local snapshot is
+`Upload/indian_emigration_qa_preprocessed.csv`. It has exactly three fields:
 
 ```text
 question,answer,source
@@ -131,6 +136,13 @@ mean that the other six buckets came from non-Reddit sources. The current CSV
 retains the processed category in a column named `source`, so this README uses
 “category label” to avoid confusing that field with acquisition provenance.
 
+All 3,030 test question/reference/category triples in the six prediction files
+occur in this preprocessed snapshot. An older local file named
+`indian_emigration_qa_purified.csv` has the same 30,324 rows and category totals
+but 8,690 different exact rows. It matches only 2,164 of the 3,030 test triples;
+do not use it as the benchmark dataset version. Both files remain local so no
+research data is silently replaced.
+
 The full CSV remains local and is ignored by Git until the row-level provenance,
 rightsholder permissions, privacy review, and redistribution terms are complete.
 That choice protects the research and the people whose content may appear in
@@ -139,8 +151,8 @@ source material. See the [dataset card](docs/DATA_CARD.md).
 Run the local structural audit:
 
 ```bash
-python3 scripts/validate_dataset.py indian_emigration_qa_purified.csv
-python3 scripts/validate_dataset.py indian_emigration_qa_purified.csv --json
+python3 scripts/validate_dataset.py Upload/indian_emigration_qa_preprocessed.csv
+python3 scripts/validate_dataset.py Upload/indian_emigration_qa_preprocessed.csv --json
 ```
 
 The audit checks schema, empty fields, duplicates, source counts, and possible
@@ -290,8 +302,9 @@ configuration, artifact size/location, runtime status, generation controls,
 example questions, and streamed output. The link exists only while the Colab
 runtime is connected.
 
-The website presents the thesis-reported comparison of all six models and
-identifies the three currently available GGUF models as the live-demo subset.
+The website leads with the thesis comparison of all six models. A later section
+explains the three currently available GGUF files as an optional deployment
+extension for users with access to a Colab GPU.
 See the [results record](docs/THESIS_RESULTS.md) for figures, provenance notes,
 and limits of independent verification.
 
@@ -349,7 +362,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-dev.txt
 pytest -q
-python3 scripts/validate_dataset.py indian_emigration_qa_purified.csv
+python3 scripts/validate_dataset.py Upload/indian_emigration_qa_preprocessed.csv
 make serve
 ```
 
