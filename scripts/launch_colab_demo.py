@@ -345,7 +345,19 @@ CUSTOM_CSS = """
   --research-muted: #5e6f82;
   --research-red: #b84040;
 }
-.gradio-container { background: var(--research-paper) !important; color: #142231; }
+/* Keep the presentation palette consistent even when Colab/browser uses dark mode.
+   Gradio components inherit these theme tokens, including nested Markdown. */
+.gradio-container {
+  background: var(--research-paper) !important; color: #142231;
+  font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif !important;
+  font-size: 16px; line-height: 1.6; color-scheme: light;
+}
+.gradio-container .prose { color: var(--body-text-color); }
+.gradio-container .prose :is(p, li, strong, em, h1, h2, h3, h4) { color: inherit; }
+.gradio-container :is(button, input, textarea, select) { font-family: inherit; }
+.gradio-container :is(button, input, textarea):focus-visible {
+  outline: 2px solid var(--research-blue); outline-offset: 3px;
+}
 .app-shell { max-width: 1380px; margin: 0 auto; padding: 10px 18px 28px; }
 .research-header {
   padding: 24px 28px; color: white; background: var(--research-navy);
@@ -357,13 +369,13 @@ CUSTOM_CSS = """
 .control-panel h3 { color: var(--research-navy); margin-top: 0; }
 .runtime-status {
   display: flex; align-items: center; gap: 9px; margin: 8px 0 16px; padding: 10px 12px;
-  border: 1px solid var(--research-line); border-radius: 6px; background: #f3f6fa; font-size: 14px;
+  border: 1px solid var(--research-line); border-radius: 6px; background: #f3f6fa; color: #34465a; font-size: 14px;
 }
 .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #74869a; flex: 0 0 auto; }
 .runtime-ready .status-dot { background: #14845c; }
 .runtime-error { color: #842f2f; background: #fff4f4; border-color: #e7baba; }
 .runtime-error .status-dot { background: var(--research-red); }
-.model-metadata { color: var(--research-muted); font-size: 14px; }
+.gradio-container .model-metadata { color: #44566c; font-size: 14px; line-height: 1.65; }
 .model-metadata code { white-space: normal !important; overflow-wrap: anywhere; }
 .chat-panel { border: 1px solid var(--research-line) !important; border-radius: 8px !important; background: white !important; }
 .chat-panel .message.user { background: #e9efff !important; color: #10244d !important; }
@@ -372,25 +384,63 @@ CUSTOM_CSS = """
   margin-top: 12px; padding: 10px 14px; border-left: 3px solid var(--research-red);
   background: #fff7f7; color: #6f3535; font-size: 13px;
 }
-footer { display: none !important; }
+.chat-panel .message :is(.prose, p, li, strong, em) { color: inherit !important; }
+.chat-panel .message { font-size: 16px; line-height: 1.65; }
+.chat-panel .message code, .model-metadata code {
+  color: #17365c !important; background: #eaf0f7 !important;
+}
+.chat-panel .message pre { background: #eaf0f7 !important; }
+.gradio-container footer { display: none !important; }
 @media (max-width: 760px) {
   .app-shell { padding: 6px 4px 20px; }
+  .control-panel, .conversation-panel { min-width: 0 !important; width: 100%; }
+  .control-panel { padding: 16px; }
+  .chat-panel { height: 420px !important; }
   .research-header { padding: 20px; }
   .research-header h1 { font-size: 25px; }
 }
 """
 
+# Supply the same accessible light palette for both Gradio modes. Setting only
+# a container background leaves dark-mode text, inputs and chat surfaces behind.
+PALETTE = {
+    "body_background_fill": "#f7f9fc",
+    "body_text_color": "#142231",
+    "body_text_color_subdued": "#52647a",
+    "background_fill_primary": "#ffffff",
+    "background_fill_secondary": "#f3f6fa",
+    "border_color_primary": "#d7e0ea",
+    "border_color_accent": "#b8c5d3",
+    "block_background_fill": "#ffffff",
+    "block_label_background_fill": "#ffffff",
+    "block_label_text_color": "#34465a",
+    "block_title_text_color": "#0b1f33",
+    "block_info_text_color": "#52647a",
+    "accordion_text_color": "#17365c",
+    "panel_background_fill": "#ffffff",
+    "code_background_fill": "#eaf0f7",
+    "input_background_fill": "#ffffff",
+    "input_border_color": "#b8c5d3",
+    "input_border_color_focus": "#2457d6",
+    "input_placeholder_color": "#5e6f82",
+    "button_primary_background_fill": "#2457d6",
+    "button_primary_background_fill_hover": "#1d48b4",
+    "button_primary_border_color": "#2457d6",
+    "button_primary_text_color": "#ffffff",
+    "button_secondary_background_fill": "#edf2f8",
+    "button_secondary_background_fill_hover": "#dfe8f4",
+    "button_secondary_text_color": "#17365c",
+    "button_secondary_border_color": "#c5d2e2",
+}
 theme = gr.themes.Base(
     primary_hue=gr.themes.colors.blue,
     neutral_hue=gr.themes.colors.slate,
-    font=[gr.themes.GoogleFont("Source Sans 3"), "Arial", "sans-serif"],
+    font=[gr.themes.GoogleFont("Source Sans 3"), "Segoe UI", "Arial", "sans-serif"],
+    text_size=gr.themes.sizes.text_md,
 ).set(
-    button_primary_background_fill="#2457d6",
-    button_primary_background_fill_hover="#1d48b4",
-    button_primary_border_color="#2457d6",
+    **PALETTE,
+    **{f"{key}_dark": value for key, value in PALETTE.items()},
     block_border_width="0px",
-    input_border_color="#b8c5d3",
-    input_border_color_focus="#2457d6",
 )
 
 with gr.Blocks(title="Indian Emigration Q&A Model Lab", theme=theme, css=CUSTOM_CSS) as demo:
@@ -423,7 +473,7 @@ with gr.Blocks(title="Indian Emigration Q&A Model Lab", theme=theme, css=CUSTOM_
                     "**Recommended:** use complete, specific questions. Keep temperature at 0.2–0.3 for the formal demo."
                 )
 
-            with gr.Column(scale=3, min_width=520):
+            with gr.Column(scale=3, min_width=320, elem_classes="conversation-panel"):
                 chatbot = gr.Chatbot(
                     type="messages",
                     height=460,
