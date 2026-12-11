@@ -197,9 +197,9 @@
         <p>The scores show trade-offs, while the response audit reveals formatting and length issues. We cannot infer factual accuracy from answer similarity alone.</p>
       </div>
       <div class="takeaway-grid">
-        <article><span>Finding 1</span><h3>Mistral was fast and concise.</h3><p>It led on BLEU and throughput, although the report found it sometimes repeated the question before answering.</p></article>
-        <article><span>Finding 2</span><h3>Gemma led on meaning similarity.</h3><p>Its BERTScore was highest. More parameters did not automatically produce the best result on every metric.</p></article>
-        <article><span>Finding 3</span><h3>Formatting needs attention.</h3><p>Granite and Qwen sometimes emitted model-control text. A clean interface should remove those artifacts before showing answers.</p></article>
+        <article><span>Finding 1</span><h3>No model led every metric.</h3><p>Mistral led BLEU and speed, Gemma led BERTScore, and Yi led ROUGE-Lsum. The best choice depends on what is measured.</p></article>
+        <article><span>Finding 2</span><h3>Size was not the whole story.</h3><p>Phi, Granite, and Qwen each produced a distinct score profile. More parameters alone did not determine the comparison.</p></article>
+        <article><span>Finding 3</span><h3>Inspect answers as well as scores.</h3><p>The six-model audit found prompt echoes, role markers, empty thinking tags, and token-limit truncation at different rates.</p></article>
       </div>
       <p class="source-note">Next research steps: release a privacy-reviewed evaluation set, add untuned base-model comparisons, and ask domain experts to assess factual accuracy against dated official guidance. Generated answers are for research and interview practice, not legal advice.</p>
     </section>
