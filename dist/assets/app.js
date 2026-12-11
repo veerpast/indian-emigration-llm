@@ -51,40 +51,6 @@ document.querySelectorAll("[data-model]").forEach((tab) => {
   });
 });
 
-const answers = {
-  ecr: {
-    topic: "Passport status",
-    question: "What is the difference between ECR and ECNR?",
-    text: "ECR and ECNR are passport emigration-status categories used in specific Indian emigration contexts. The correct status and any clearance requirement depend on the passport holder, destination, and current official rules. Verify the passport endorsement and consult the latest Passport Seva and Protector General of Emigrants guidance before travel."
-  },
-  interview: {
-    topic: "Interview preparation",
-    question: "How should a student explain their university choice?",
-    text: "A strong answer is personal, specific, and consistent with the application: name the programme features, explain how they connect to prior study and career goals, and show that the applicant has compared realistic alternatives. Avoid memorised claims and never invent rankings, faculty links, or outcomes."
-  },
-  documents: {
-    topic: "Financial evidence",
-    question: "What financial documents may a student be asked for?",
-    text: "Requirements differ by country, visa category, institution, and date. Common evidence can include official bank statements, sanctioned education-loan documents, scholarship letters, sponsor evidence, income records, and proof that funds are genuinely available. Use the current official checklist for the exact application—this example is not a substitute."
-  }
-};
-
-const answerTopic = document.querySelector("#answerTopic");
-const answerQuestion = document.querySelector("#answerQuestion");
-const answerText = document.querySelector("#answerText");
-const promptButtons = document.querySelectorAll("[data-prompt]");
-promptButtons[0].classList.add("active");
-promptButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const answer = answers[button.dataset.prompt];
-    promptButtons.forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    answerTopic.textContent = answer.topic;
-    answerQuestion.textContent = answer.question;
-    answerText.textContent = answer.text;
-  });
-});
-
 const slides = [...document.querySelectorAll("[data-slide]")];
 const presentButton = document.querySelector("#presentButton");
 const controls = document.querySelector("#presentationControls");

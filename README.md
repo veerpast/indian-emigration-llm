@@ -273,10 +273,11 @@ distribution. Match each model’s checked-in chat template.
 
 ## Live demo
 
-The project site is designed for the final presentation. It explains the
-pipeline, provides an interactive (clearly labelled synthetic) Q&A walkthrough,
-and exposes the verified artifact/model facts. The actual model runtime stays
-in Colab because the three GGUF files total more than 18 GB.
+The project site is designed for the final presentation. It gives a concise
+walkthrough of the Reddit dataset, HPC fine-tuning, three GGUF demo artifacts,
+and thesis-reported six-model results. It links to the real Colab/Gradio demo;
+model answers are generated in Colab, not by the presentation site. The three
+GGUF files total more than 18 GB.
 
 - **Presentation deployment:**
   [indian-emigration-llm-research.silkenbay32.chatgpt.site](https://indian-emigration-llm-research.silkenbay32.chatgpt.site)
