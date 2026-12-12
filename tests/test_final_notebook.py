@@ -24,7 +24,7 @@ def test_final_notebook_is_demo_only_and_cells_parse():
     assert "subprocess.Popen(" in runner
     assert "start_new_session=True" in runner
     assert "subprocess.run(" not in runner
-    assert "for _ in range(30):" in runner
+    assert "for attempt in range(90):" in runner
     assert "DEMO_PROCESS.poll()" in runner
     assert r"gradio\.live" in runner
 

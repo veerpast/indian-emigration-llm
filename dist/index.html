@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20261211j">
+  <link rel="stylesheet" href="assets/styles.css?v=20261212a">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,9 +22,11 @@
     <nav aria-label="Primary navigation">
       <a href="#evaluation">Results</a>
       <a href="#pipeline">Pipeline</a>
+      <a href="#method">Method</a>
       <a href="#models">Models</a>
       <a href="#corpus">Dataset</a>
       <a href="#demo">Deployment</a>
+      <a href="#future">Future</a>
     </nav>
     <button class="present-button" id="presentButton" type="button">Present</button>
   </header>
@@ -114,6 +116,11 @@
           </tbody>
         </table>
       </div>
+      <div class="metric-legend" aria-label="How to read the scores">
+        <div><strong>BLEU</strong><span>Exact phrase overlap with reference answers</span></div>
+        <div><strong>ROUGE</strong><span>Word and sequence overlap with references</span></div>
+        <div><strong>BERTScore</strong><span>Contextual meaning similarity, not factual truth</span></div>
+      </div>
       <p class="source-note">The six local result folders contain 3,030 matching test examples each; their aggregate scores agree with the thesis. These numbers describe the research checkpoints, not GGUF inference. Raw predictions and scoring code are not in the public repository. <a href="https://github.com/veerpast/indian-emigration-llm/blob/main/docs/THESIS_RESULTS.md" target="_blank" rel="noreferrer">Read the results record</a>.</p>
     </section>
 
@@ -168,6 +175,29 @@
           <span class="stage-output">Output audit</span>
         </li>
       </ol>
+    </section>
+
+    <section class="section method" id="method" data-slide>
+      <div class="section-heading">
+        <p class="kicker">Experimental design</p>
+        <h2>What the comparison controlled.</h2>
+        <p>We adapted pretrained weights with LoRA, selected checkpoints using validation results, then generated one answer per held-out prompt. The same ordered questions and references appear in all six local result files.</p>
+      </div>
+      <div class="method-grid">
+        <article class="method-core">
+          <span class="eyebrow">Parameter-efficient training</span>
+          <h3>LoRA updates a small set of trainable matrices.</h3>
+          <p>Instead of retraining every weight, a low-rank update is learned for selected layers of each pretrained model.</p>
+          <div class="formula" aria-label="Effective weight equals pretrained weight plus scaled low-rank update">W′ = W + (α / r)BA</div>
+          <p class="method-foot">Six open-weight families were fine-tuned on college HPC. Architecture and training settings differed by model; this was a comparative study, not an identical-parameter training run.</p>
+        </article>
+        <div class="protocol-stack">
+          <article><span>01 · Shared held-out set</span><h3>3,030 prompts × 6 models</h3><p>18,180 generated answers. Each local prediction file has the same ordered test IDs, questions, references, labels, and group IDs.</p></article>
+          <article><span>02 · Fixed generation policy</span><h3>Greedy decoding</h3><p><code>do_sample=False</code> · one beam · maximum 512 new tokens · seed 20260926. Batch sizes varied by model.</p></article>
+          <article><span>03 · Analysis</span><h3>Similarity + throughput + output audit</h3><p>Corpus SacreBLEU, ROUGE-1/2/Lsum and RoBERTa-large BERTScore; prompt echo, role leakage, empty tags and truncation were inspected separately.</p></article>
+        </div>
+      </div>
+      <p class="source-note">Evidence and limits: <a href="https://github.com/veerpast/indian-emigration-llm/blob/main/docs/THESIS_RESULTS.md" target="_blank" rel="noreferrer">thesis results record</a>. The public repository does not yet contain the split manifest, raw predictions, or scoring code needed for an independent rerun.</p>
     </section>
 
     <section class="section outcomes" id="outcomes" data-slide>
@@ -231,13 +261,53 @@
         <h2>Scores are only part of model quality.</h2>
         <p>The scores show trade-offs, while the response audit reveals formatting and length issues. We cannot infer factual accuracy from answer similarity alone.</p>
       </div>
-      <div class="takeaway-grid">
-        <article><span>Finding 1</span><h3>No model led every metric.</h3><p>Mistral led BLEU and speed, Gemma led BERTScore, and Yi led ROUGE-Lsum. The best choice depends on what is measured.</p></article>
-        <article><span>Finding 2</span><h3>Size was not the whole story.</h3><p>Phi, Granite, and Qwen each produced a distinct score profile. More parameters alone did not determine the comparison.</p></article>
-        <article><span>Finding 3</span><h3>Inspect answers as well as scores.</h3><p>The six-model audit found prompt echoes, role markers, empty thinking tags, and token-limit truncation at different rates.</p></article>
+      <div class="audit-layout">
+        <div class="table-scroll" role="region" aria-label="Six-model raw output audit" tabindex="0">
+          <table class="research-table audit-table">
+            <caption>Raw answer artifacts · percentage of 3,030 outputs per model</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Prompt echo</th><th scope="col">Role tokens</th><th scope="col">Empty think tags</th><th scope="col">512-token cap</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Phi-2</th><td>0.10%</td><td>0.00%</td><td>0.00%</td><td>25.97%</td></tr>
+              <tr><th scope="row">Mistral 7B</th><td>42.94%</td><td>0.17%</td><td>0.00%</td><td>6.83%</td></tr>
+              <tr><th scope="row">Granite 8B</th><td>4.16%</td><td>94.42%</td><td>0.00%</td><td>2.64%</td></tr>
+              <tr><th scope="row">Gemma 3 12B</th><td>0.07%</td><td>0.00%</td><td>0.00%</td><td>22.34%</td></tr>
+              <tr><th scope="row">Qwen3 14B</th><td>3.93%</td><td>86.47%</td><td>93.76%</td><td>6.11%</td></tr>
+              <tr><th scope="row">Yi 1.5 34B</th><td>0.00%</td><td>0.03%</td><td>0.00%</td><td>26.44%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="audit-insight"><span>Technical finding</span><h3>Clean the output, then score again.</h3><p>Visible prompt and role tokens reduce answer quality. Removing them changes the evaluated text, so all scores must be recomputed after cleaning.</p><strong>Similarity ≠ correctness</strong></aside>
       </div>
       <p class="source-note">Research inspiration: <a href="https://doi.org/10.1016/j.compind.2026.104448" target="_blank" rel="noreferrer">Barandoni et al., “Automating customer needs analysis” (2026)</a> compared LLMs using BLEU, ROUGE, and BERTScore for travel text. We adapted the comparative idea to Reddit-derived Indian emigration Q&amp;A, fine-tuned six open-weight models on college HPC, and studied answer formatting and compute trade-offs.</p>
-      <p class="source-note">Next research steps: release a privacy-reviewed evaluation set, add untuned base-model comparisons, and ask domain experts to assess factual accuracy against dated official guidance. Generated answers are for research and interview practice, not legal advice.</p>
+    </section>
+
+    <section class="section future" id="future" data-slide>
+      <div class="section-heading">
+        <p class="kicker">Future research scope</p>
+        <h2>Turn the benchmark into a trusted system.</h2>
+        <p>The present study measures similarity, speed, and output artifacts. Each next experiment has a concrete question and a pass condition.</p>
+      </div>
+      <div class="roadmap">
+        <article><span>01 · Reproducibility</span><h3>Can others repeat the ranking?</h3><p>Archive exact dataset version, split IDs, checkpoints, prompts, code and package versions. Compare each fine-tuned checkpoint against its untuned base model.</p><small>Output: reproducible benchmark and baseline delta</small></article>
+        <article><span>02 · Answer quality</span><h3>Does the answer hold up?</h3><p>Clean model-specific tokens and rerun metrics. Ask domain reviewers to grade factual accuracy, uncertainty, completeness and refusal on a blind sample.</p><small>Output: expert-rated error profile</small></article>
+        <article><span>03 · Grounded assistance</span><h3>Can answers cite current rules?</h3><p>Test retrieval from dated official guidance, source citations and abstention when evidence is missing. Evaluate Indian-language questions and Qwen thinking mode separately.</p><small>Output: sourced answers with measured failure rates</small></article>
+      </div>
+      <div class="future-rule"><strong>Research boundary</strong><span>Reddit experiences can teach question patterns. They cannot establish current visa rules, eligibility, or legal correctness.</span></div>
+    </section>
+
+    <section class="section prospects" id="prospects" data-slide>
+      <div class="section-heading">
+        <p class="kicker">Potential applications · conditional</p>
+        <h2>Where this research could be useful.</h2>
+        <p>These are possible products after validation, permissions, and operational testing. We have not tested user demand or built a commercial service.</p>
+      </div>
+      <div class="prospect-grid">
+        <article><span>Students</span><h3>Interview practice</h3><p>Practice common questions and receive feedback on clarity and completeness, without predicting visa decisions.</p></article>
+        <article><span>Universities</span><h3>International office support</h3><p>Help staff surface common student questions and route users to current official guidance or a human advisor.</p></article>
+        <article><span>Research teams</span><h3>Evaluation toolkit</h3><p>Reuse the six-model comparison method to test domain adaptation, latency and output quality on approved data.</p></article>
+      </div>
+      <div class="readiness-strip"><div><strong>Rights</strong><span>Document collection and model-training permissions for Reddit content</span></div><div><strong>Trust</strong><span>Add dated official sources and expert factual review</span></div><div><strong>Operations</strong><span>Measure inference cost, privacy, monitoring and human escalation</span></div></div>
+      <p class="source-note">Commercial or public deployment is a future possibility, not a demonstrated result. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noreferrer">Data API Terms</a> reserve AI-training rights and describe separate commercial arrangements; <a href="https://www.uscis.gov/avoidscams" target="_blank" rel="noreferrer">USCIS</a> directs people seeking immigration representation to authorized professionals.</p>
     </section>
 
     <section class="section question-desk" id="demo" data-slide>
@@ -284,7 +354,7 @@
 
   <div class="presentation-controls" id="presentationControls" hidden>
     <button type="button" id="previousSlide" aria-label="Previous section">Previous</button>
-    <span id="slideCounter" aria-live="polite">1 / 11</span>
+    <span id="slideCounter" aria-live="polite">1 / 14</span>
     <button type="button" id="nextSlide" aria-label="Next section">Next</button>
     <button type="button" id="exitPresentation">Exit</button>
   </div>
